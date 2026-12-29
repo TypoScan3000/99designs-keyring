@@ -226,7 +226,7 @@ func (k *secretsKeyring) Remove(key string) error {
 		return nil
 	}
 
-	// we dont want to delete more than one anyway
+	// we don't want to delete more than one anyway
 	// so just get the first item found
 	item := items[0]
 

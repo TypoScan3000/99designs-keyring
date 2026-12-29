@@ -8,7 +8,7 @@ type Config struct {
 	// ServiceName is a generic service name that is used by backends that support the concept
 	ServiceName string
 
-	// MacOSKeychainNameKeychainName is the name of the macOS keychain that is used
+	// KeychainName is the name of the macOS keychain that is used
 	KeychainName string
 
 	// KeychainTrustApplication is whether the calling application should be trusted by default by items
@@ -17,7 +17,7 @@ type Config struct {
 	// KeychainSynchronizable is whether the item can be synchronized to iCloud
 	KeychainSynchronizable bool
 
-	// KeychainAccessibleWhenUnlocked is whether the item is accessible when the device is locked
+	// KeychainAccessibleWhenUnlocked is whether the item is accessible when the device is unlocked
 	KeychainAccessibleWhenUnlocked bool
 
 	// KeychainPasswordFunc is an optional function used to prompt the user for a password
@@ -26,7 +26,7 @@ type Config struct {
 	// FilePasswordFunc is a required function used to prompt the user for a password
 	FilePasswordFunc PromptFunc
 
-	// FileDir is the directory that keyring files are stored in, ~/ is resolved to the users' home dir
+	// FileDir is the directory that keyring files are stored in, ~/ is resolved to the user's home dir
 	FileDir string
 
 	// KeyCtlScope is the scope of the kernel keyring (either "user", "session", "process" or "thread")
@@ -41,10 +41,10 @@ type Config struct {
 	// KWalletFolder is the folder for KWallet
 	KWalletFolder string
 
-	// LibSecretCollectionName is the name collection in secret-service
+	// LibSecretCollectionName is the name of the collection in secret-service
 	LibSecretCollectionName string
 
-	// PassDir is the pass password-store directory, ~/ is resolved to the users' home dir
+	// PassDir is the pass password-store directory, ~/ is resolved to the user's home dir
 	PassDir string
 
 	// PassCmd is the name of the pass executable

@@ -110,7 +110,7 @@ func (k *keyctlKeyring) Get(name string) (Item, error) {
 	return item, nil
 }
 
-// GetMetadata for pass returns an error indicating that it's unsupported for this backend.
+// GetMetadata for keyctl returns an error indicating that it's unsupported for this backend.
 // TODO: We can deliver metadata different from the defined ones (e.g. permissions, expire-time, etc).
 func (k *keyctlKeyring) GetMetadata(_ string) (Metadata, error) {
 	return Metadata{}, ErrMetadataNotSupported
@@ -123,7 +123,7 @@ func (k *keyctlKeyring) Set(item Item) error {
 		return err
 	}
 
-	// By default we loose possession of the key in anything above the session keyring.
+	// By default we lose possession of the key in anything above the session keyring.
 	// Together with the default permissions (which cannot be changed during creation) we
 	// cannot change the permissions without possessing the key. Therefore, create the
 	// key in the session keyring, change permissions and then link to the target
@@ -188,7 +188,7 @@ func (k *keyctlKeyring) createNamedKeyring(parent int32, name string) (int32, er
 		return keyctlAdd(parent, "keyring", name, nil)
 	}
 
-	// By default we loose possession of the keyring in anything above the session keyring.
+	// By default we lose possession of the keyring in anything above the session keyring.
 	// Together with the default permissions (which cannot be changed during creation) we
 	// cannot change the permissions without possessing the keyring. Therefore, create the
 	// keyring linked to the session keyring, change permissions and then link to the target
@@ -319,7 +319,7 @@ func keyctlConvertKeyBuffer(buffer []byte) ([]int32, error) {
 
 	results := make([]int32, 0, len(buffer)/4)
 	for i := 0; i < len(buffer); i += 4 {
-		// We need to case in host-native endianess here as this is what we get from the kernel.
+		// We need to cast in host-native endianness here as this is what we get from the kernel.
 		r := *((*int32)(unsafe.Pointer(&buffer[i])))
 		results = append(results, r)
 	}
